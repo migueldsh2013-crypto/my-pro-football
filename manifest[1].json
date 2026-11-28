@@ -1,0 +1,17 @@
+{
+  "name": "MY PRO FOOTBALL",
+  "short_name": "MY PRO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08110c",
+  "theme_color": "#0b1711",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

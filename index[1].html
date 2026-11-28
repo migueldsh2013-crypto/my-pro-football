@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1711">
+<meta name="description" content="MY PRO FOOTBALL — Player Performance System">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MY PRO FOOTBALL</title>
+<style>
+:root{--bg:#08110c;--panel:#111f17;--panel2:#17291e;--green:#56e38e;--green2:#1a3825;--white:#f4fff7;--muted:#a4b5aa;--line:#294333;--red:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0c1a11,#07100b 60%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:86px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#0b1711ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:17px 18px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.3px;font-size:clamp(18px,4vw,24px)}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.3px;margin-top:3px}.mode-tag{font-size:11px;letter-spacing:1.5px;color:var(--green);border-left:2px solid var(--green);padding-left:10px;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:22px 17px 30px}.screen{display:none}.screen.active{display:block}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px}.hero-title{font-size:clamp(27px,7vw,38px);line-height:1.08;margin:9px 0 8px;font-weight:900}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#13231a,#0e1b14);border:1px solid var(--line);border-radius:20px;padding:17px;margin:15px 0;box-shadow:0 10px 30px #0002}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center}.metric strong{display:block;color:var(--green);font-size:24px;margin-top:5px}.metric small{color:var(--muted)}
+.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:800;background:var(--green);color:#07130b}.btn.secondary{background:var(--green2);color:var(--white);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#3a1d1d;color:#ffdede;border:1px solid #704040}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.section-title{font-size:21px;margin:6px 0 4px}.day{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #29433388}.day:last-child{border:0}.pill{font-size:10px;color:var(--green);border:1px solid var(--line);padding:5px 8px;border-radius:99px;white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;gap:3px;background:#0b1711f5;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+nav button{flex:1;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:8px 2px;border-radius:10px}nav button.active{color:var(--green);background:#163020}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;background:#09140d;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.exercise{padding:14px;border:1px solid var(--line);border-radius:15px;background:#101e16;margin:10px 0}.exercise h3{margin:0 0 5px}.exercise p{margin:5px 0;color:var(--muted);font-size:13px}.exercise small{color:var(--green)}
+.timer{font-size:clamp(40px,12vw,60px);font-weight:900;letter-spacing:1px;color:var(--green);font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}.timer-label{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.4px}.progress{height:7px;background:#26382c;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.counter{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}.counter button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--green2);color:var(--white);font-size:22px}.counter strong{font-size:30px;min-width:42px;text-align:center}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.5}.history-item{border-bottom:1px solid var(--line);padding:12px 0}.history-item:last-child{border:0}
+@media(min-width:650px){main{padding-top:30px}.panel{padding:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MY PRO <span>FOOTBALL</span></div><div class="sub">PLAYER PERFORMANCE SYSTEM</div></div><div class="mode-tag">PLAYER MODE</div></header>
+<main>
+<section id="home" class="screen active">
+<div class="eyebrow">TU CENTRO DE RENDIMIENTO</div><h1 class="hero-title">Vamos, Miguel. ⚽</h1><p class="muted">Entrena con intención. Registra tu progreso. Recupera bien.</p>
+<div class="grid">
+<div class="metric"><small>Sesiones registradas</small><strong id="homeSessions">0</strong></div>
+<div class="metric"><small>Entradas de diario</small><strong id="homeDiary">0</strong></div>
+<div class="metric"><small>Rutinas personales</small><strong>2</strong></div>
+<div class="metric"><small>Categoría</small><strong>Sub-13</strong></div>
+</div>
+<div class="panel"><div class="eyebrow">TU SEMANA</div>
+<div class="day"><b>Lunes</b><span>Acción Fútbol — Fuerza y físico</span></div>
+<div class="day"><b>Martes</b><span>Fuerza + Core — Rutina personal</span></div>
+<div class="day"><b>Miércoles</b><span>Técnica + Core — Rutina personal</span></div>
+<div class="day"><b>Jueves</b><span>Acción Fútbol — Técnica y táctica</span></div>
+<div class="day"><b>Viernes</b><span>Acción Fútbol — Juego y táctica</span></div>
+<div class="day"><b>Sábado</b><span>Colo Colo — Entrenamiento suave</span></div>
+<div class="day"><b>Domingo</b><span>Partido — Según programación</span></div></div>
+<button class="btn" style="width:100%" onclick="go('train')">EMPEZAR ENTRENAMIENTO →</button>
+</section>
+
+<section id="train" class="screen">
+<div class="eyebrow">TRAINING CENTER</div><h1 class="hero-title">Entrenamientos</h1><p class="muted">Elige tu rutina y cómo quieres entrenar.</p>
+<div class="panel">
+<label>Selecciona rutina</label><select id="routine"><option value="tuesday">Martes · Fuerza + Core</option><option value="wednesday">Miércoles · Técnica + Core</option><option value="custom">Sesión libre</option></select>
+<div class="tabs"><button class="btn secondary" id="guidedBtn" onclick="setMode('guided')">GUIDED MODE</button><button class="btn secondary" id="freeBtn" onclick="setMode('free')">FREE MODE</button></div>
+<div class="grid"><div><label>Descanso entre series (segundos)</label><select id="restLength"><option value="30">30 s</option><option value="45" selected>45 s</option><option value="60">60 s</option><option value="90">90 s</option></select></div><div><label>Temporizadores</label><div class="metric" style="padding:12px"><small>Tiempo total + descansos</small><strong style="font-size:16px">ACTIVADOS</strong></div></div></div>
+<p class="note">El cronómetro total cuenta mientras la sesión está activa. Puedes pausar cuando lo necesites. Ajusta las cargas a una dificultad cómoda y detente si aparece dolor.</p>
+<button class="btn" style="width:100%;margin-top:10px" onclick="startSession()">START SESSION</button>
+</div>
+<div class="panel"><div class="eyebrow">TUS RUTINAS</div><div class="day"><b>Martes</b><span>Tren superior + core · aprox. 45 min</span></div><div class="day"><b>Miércoles</b><span>Técnica suave + core + movilidad · aprox. 45 min</span></div></div>
+</section>
+
+<section id="session" class="screen">
+<div class="row"><div><div class="eyebrow" id="sessionMode">GUIDED MODE</div><h2 class="section-title" id="sessionName">Sesión de entrenamiento</h2></div><span class="pill" id="sessionState">EN CURSO</span></div>
+<div class="panel"><div class="timer-label">TIEMPO TOTAL DE SESIÓN</div><div class="timer" id="totalTimer">00:00:00</div><div class="row"><button class="btn secondary" id="pauseBtn" onclick="togglePause()">PAUSAR</button><button class="btn danger" onclick="finishSession()">FINALIZAR</button></div></div>
+<div id="guidedArea">
+<div class="eyebrow" id="exerciseIndex">EJERCICIO 1</div><h2 class="section-title" id="exerciseName">Ejercicio</h2><p class="muted" id="exerciseDesc"></p>
+<div class="panel">
+<div class="grid"><div class="metric"><small>Serie actual</small><strong id="setCurrent">1/2</strong></div><div class="metric"><small>Objetivo</small><strong id="repTarget">10 reps</strong></div></div>
+<label>Repeticiones realizadas</label><div class="counter"><button onclick="changeReps(-1)">−</button><strong id="repCount">10</strong><button onclick="changeReps(1)">+</button></div>
+<label>Nota (opcional)</label><input id="setNote" placeholder="Ej. técnica controlada">
+<button class="btn" style="width:100%;margin-top:12px" onclick="completeSet()">CONFIRMAR SERIE ✓</button>
+</div>
+</div>
+<div id="freeArea" class="panel hidden">
+<div class="eyebrow">FREE MODE</div><h3>Registrar ejercicio</h3>
+<label>Nombre del ejercicio</label><input id="freeExercise" placeholder="Ej. conducción de balón">
+<div class="grid"><div><label>Series completadas</label><input id="freeSets" type="number" min="1" value="2"></div><div><label>Reps / tiempo</label><input id="freeReps" placeholder="Ej. 10 por lado"></div></div>
+<label>Notas</label><input id="freeNote" placeholder="Cómo te fue">
+<button class="btn" style="width:100%;margin-top:12px" onclick="addFreeExercise()">GUARDAR EJERCICIO</button>
+<div id="freeLog" class="note" style="margin-top:12px"></div>
+</div>
+<div class="panel hidden" id="restPanel"><div class="timer-label">DESCANSO ENTRE SERIES</div><div class="timer" id="restTimer">00:45</div><div class="row"><button class="btn secondary" onclick="skipRest()">SALTAR DESCANSO</button><button class="btn ghost" onclick="addRest(15)">+15 SEG</button></div></div>
+<div class="row"><button class="btn secondary" onclick="prevExercise()">← ANTERIOR</button><button class="btn secondary" onclick="nextExercise()">SIGUIENTE →</button></div>
+</section>
+
+<section id="summary" class="screen">
+<div class="eyebrow">SESSION COMPLETE</div><h1 class="hero-title">Buen trabajo. 💚</h1><p class="muted">Tu sesión quedó guardada en el historial.</p>
+<div class="grid"><div class="metric"><small>Duración</small><strong id="sumDuration">00:00</strong></div><div class="metric"><small>Ejercicios</small><strong id="sumExercises">0</strong></div><div class="metric"><small>Series</small><strong id="sumSets">0</strong></div><div class="metric"><small>Modo</small><strong id="sumMode">—</strong></div></div>
+<div class="panel"><h3>Resumen de la sesión</h3><div id="sumDetails" class="note"></div></div>
+<button class="btn" style="width:100%" onclick="go('train')">VOLVER A ENTRENAMIENTOS</button>
+</section>
+
+<section id="stats" class="screen"><div class="eyebrow">PERFORMANCE DATA</div><h1 class="hero-title">Stats</h1><p class="muted">Tus marcas de referencia y sesiones guardadas.</p>
+<div class="grid"><div class="metric"><small>Sprint 30 m</small><strong>5.5 s</strong></div><div class="metric"><small>Salto largo</small><strong>210 cm</strong></div><div class="metric"><small>30-15 IFT</small><strong>19.5</strong></div><div class="metric"><small>Sesiones</small><strong id="statsSessions">0</strong></div></div>
+<div class="panel"><h3>Historial de entrenamientos</h3><div id="history" class="note">Todavía no hay sesiones guardadas.</div></div>
+</section>
+
+<section id="diary" class="screen"><div class="eyebrow">PLAYER JOURNAL</div><h1 class="hero-title">Diario</h1><div class="panel">
+<label>¿Qué hiciste hoy?</label><textarea id="diaryText" rows="4" placeholder="Ej. Recuperé balones, pero quiero perfilarme antes de recibir..."></textarea>
+<label>Valoración de la sesión (1–10)</label><input id="diaryRating" type="number" min="1" max="10" value="7">
+<button class="btn" style="width:100%;margin-top:12px" onclick="saveDiary()">GUARDAR EN MI DIARIO</button></div><div class="panel"><h3>Entradas recientes</h3><div id="diaryHistory" class="note">Aún no hay entradas.</div></div></section>
+
+<section id="recovery" class="screen"><div class="eyebrow">RECOVERY CENTER</div><h1 class="hero-title">Recuperación</h1><div class="panel">
+<label>Horas de sueño</label><input id="sleep" type="number" min="0" max="16" step=".5" placeholder="Ej. 8">
+<label>Fatiga general (1–5)</label><select id="fatigue"><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3" selected>3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select>
+<label>Cómo te sientes</label><select id="wellbeing"><option>Bien</option><option>Normal</option><option>Cansado</option><option>Con molestias</option></select>
+<label>Molestias (opcional)</label><input id="soreness" placeholder="Ej. ninguna / tobillo">
+<button class="btn" style="width:100%;margin-top:12px" onclick="saveRecovery()">GUARDAR RECUPERACIÓN</button></div><div class="panel"><h3>Registros recientes</h3><div id="recoveryHistory" class="note">Aún no hay registros.</div></div></section>
+</main>
+<nav><button class="active" data-go="home" onclick="go('home')">⌂<br>Inicio</button><button data-go="train" onclick="go('train')">◉<br>Entrenos</button><button data-go="stats" onclick="go('stats')">▥<br>Stats</button><button data-go="diary" onclick="go('diary')">▤<br>Diario</button><button data-go="recovery" onclick="go('recovery')">♡<br>Recuperación</button></nav>
+<script>
+const routines={
+tuesday:{name:"Martes · Fuerza + Core",items:[
+["Press de pecho con mancuernas","2 series · 10 reps","Controla el movimiento y usa una carga cómoda.",2,10],
+["Remo unilateral","2 series · 10 por lado","Apoya una mano y mantén la espalda estable.",2,10],
+["Flexiones","2 series · 8–12 reps","Mantén el cuerpo alineado; no llegues al fallo.",2,10],
+["Elevaciones laterales","2 series · 10 reps","Movimiento controlado y sin impulso.",2,10],
+["Bear crawl","2 series · 15–20 s","Avanza lentamente con el tronco estable.",2,20],
+["Plancha lateral","2 series · 15–20 s por lado","Mantén el cuerpo alineado.",2,20]
+]},
+wednesday:{name:"Miércoles · Técnica + Core",items:[
+["Dominio de balón","3 min","Toques suaves y variados.",1,3],
+["Conducción interior/exterior","3 min","Usa ambos pies y mantén el balón cerca.",1,3],
+["Control orientado","4 min","Mira antes de recibir y orienta el primer toque.",1,4],
+["Pases con ambas piernas","5 min","Prioriza precisión y buena técnica.",1,5],
+["Dead bug","2 series · 8 por lado","No arquees la espalda.",2,8],
+["Bird dog","2 series · 8 por lado","Mantén la pelvis estable.",2,8],
+["Movilidad de tobillo y cadera","10 min","Movilidad suave, sin forzar rangos.",1,10]
+]},
+custom:{name:"Sesión libre",items:[]}
+};
+let mode="guided",session=null,tick=null,restTick=null,paused=false,restRemaining=45;
+const $=id=>document.getElementById(id);
+function getData(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return []}}
+function putData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));refresh()}
+function setMode(m){mode=m;$("guidedBtn").classList.toggle("btn",m==="guided");$("guidedBtn").classList.toggle("secondary",m!=="guided");$("freeBtn").classList.toggle("btn",m==="free");$("freeBtn").classList.toggle("secondary",m!=="free")}
+function startSession(){
+ const key=$("routine").value, r=routines[key];session={key,name:r.name,items:JSON.parse(JSON.stringify(r.items)),index:0,set:1,setsDone:0,started:Date.now(),elapsed:0,entries:[],paused:false};
+ mode=mode||"guided";paused=false;clearInterval(tick);tick=setInterval(updateClock,1000);
+ $("sessionName").textContent=r.name;$("sessionMode").textContent=mode.toUpperCase()+" MODE";$("guidedArea").classList.toggle("hidden",mode!=="guided");$("freeArea").classList.toggle("hidden",mode!=="free");$("restPanel").classList.add("hidden");$("sessionState").textContent="EN CURSO";$("pauseBtn").textContent="PAUSAR";$("freeLog").textContent="";
+ renderExercise();go("session");
+}
+function elapsed(){return session.elapsed+(paused?0:Math.floor((Date.now()-session.started)/1000))}
+function fmt(s){s=Math.max(0,s|0);let h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),x=String(s%60).padStart(2,"0");return h+":"+m+":"+x}
+function updateClock(){if(session&&!paused)$("totalTimer").textContent=fmt(elapsed())}
+function togglePause(){if(!session)return;if(!paused){session.elapsed=elapsed();paused=true;clearInterval(tick);clearInterval(restTick);$("pauseBtn").textContent="REANUDAR";$("sessionState").textContent="EN PAUSA"}else{session.started=Date.now();paused=false;tick=setInterval(updateClock,1000);$("pauseBtn").textContent="PAUSAR";$("sessionState").textContent="EN CURSO"}}
+function renderExercise(){if(!session)return;let a=session.items[session.index];if(!a){$("exerciseName").textContent="Rutina completada";$("exerciseDesc").textContent="Puedes finalizar la sesión o revisar el resumen.";return}
+$("exerciseIndex").textContent=`EJERCICIO ${session.index+1} DE ${session.items.length}`;$("exerciseName").textContent=a[0];$("exerciseDesc").textContent=a[2];$("setCurrent").textContent=`${session.set}/${a[3]}`;$("repTarget").textContent=a[4]+" reps / min";$("repCount").textContent=a[4];$("setNote").value=""}
+function changeReps(n){let v=Math.max(0,Number($("repCount").textContent)+n);$("repCount").textContent=v}
+function completeSet(){if(!session||!session.items[session.index])return;let a=session.items[session.index];session.entries.push({exercise:a[0],set:session.set,reps:$("repCount").textContent,note:$("setNote").value});session.setsDone++;
+if(session.set<a[3]){session.set++;renderExercise();startRest()}else{session.set=1;session.index++;renderExercise();if(session.index<session.items.length)startRest();else $("exerciseDesc").textContent="¡Rutina completada! Pulsa FINALIZAR para guardar tu sesión."}}
+function startRest(){clearInterval(restTick);restRemaining=Number($("restLength").value);$("restPanel").classList.remove("hidden");showRest();restTick=setInterval(()=>{if(paused)return;restRemaining--;showRest();if(restRemaining<=0){clearInterval(restTick);$("restPanel").classList.add("hidden")}},1000)}
+function showRest(){$("restTimer").textContent="00:"+String(Math.floor(restRemaining/60)).padStart(2,"0")+":"+String(restRemaining%60).padStart(2,"0")}
+function skipRest(){clearInterval(restTick);$("restPanel").classList.add("hidden")}
+function addRest(n){restRemaining+=n;showRest()}
+function prevExercise(){if(!session)return;session.index=Math.max(0,session.index-1);session.set=1;renderExercise()}
+function nextExercise(){if(!session)return;session.index=Math.min(session.items.length,session.index+1);session.set=1;renderExercise()}
+function addFreeExercise(){let name=$("freeExercise").value.trim();if(!name)return;let entry={exercise:name,sets:$("freeSets").value||1,reps:$("freeReps").value||"—",note:$("freeNote").value};session.entries.push(entry);session.setsDone+=Number(entry.sets)||1;$("freeLog").innerHTML=session.entries.map(e=>`• ${esc(e.exercise)} — ${esc(e.sets)} series · ${esc(e.reps)}<br>`).join("");$("freeExercise").value="";$("freeNote").value=""}
+function finishSession(){if(!session)return;clearInterval(tick);clearInterval(restTick);let duration=elapsed(),records=getData("mpf_sessions");let record={date:new Date().toISOString(),name:session.name,mode,duration,sets:session.setsDone,entries:session.entries};records.unshift(record);putData("mpf_sessions",records);$("sumDuration").textContent=fmt(duration);$("sumExercises").textContent=new Set(session.entries.map(e=>e.exercise)).size;$("sumSets").textContent=session.setsDone;$("sumMode").textContent=mode.toUpperCase();$("sumDetails").innerHTML=session.entries.map(e=>`<div class="history-item"><b>${esc(e.exercise)}</b><br>${esc(e.sets||"1")} series · ${esc(e.reps||"—")} ${e.note?"· "+esc(e.note):""}</div>`).join("")||"No se registraron ejercicios.";session=null;go("summary")}
+function saveDiary(){let t=$("diaryText").value.trim();if(!t)return;let a=getData("mpf_diary");a.unshift({date:new Date().toLocaleDateString("es-CL"),text:t,rating:$("diaryRating").value});putData("mpf_diary",a);$("diaryText").value="";refresh()}
+function saveRecovery(){let a=getData("mpf_recovery");a.unshift({date:new Date().toLocaleDateString("es-CL"),sleep:$("sleep").value,fatigue:$("fatigue").value,wellbeing:$("wellbeing").value,soreness:$("soreness").value});putData("mpf_recovery",a);$("sleep").value="";$("soreness").value="";refresh()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function refresh(){let s=getData("mpf_sessions"),d=getData("mpf_diary"),r=getData("mpf_recovery");if($("homeSessions"))$("homeSessions").textContent=s.length;if($("homeDiary"))$("homeDiary").textContent=d.length;if($("statsSessions"))$("statsSessions").textContent=s.length;
+$("history").innerHTML=s.length?s.slice(0,12).map(x=>`<div class="history-item"><b>${esc(x.name)}</b><br>${new Date(x.date).toLocaleString("es-CL")} · ${fmt(x.duration)} · ${x.sets} series</div>`).join(""):"Todavía no hay sesiones guardadas.";
+$("diaryHistory").innerHTML=d.length?d.slice(0,8).map(x=>`<div class="history-item"><b>${x.date} · ${x.rating}/10</b><br>${esc(x.text)}</div>`).join(""):"Aún no hay entradas.";
+$("recoveryHistory").innerHTML=r.length?r.slice(0,8).map(x=>`<div class="history-item"><b>${x.date}</b><br>Sueño: ${esc(x.sleep||"—")} h · Fatiga: ${x.fatigue}/5 · ${esc(x.wellbeing)} · ${esc(x.soreness||"Sin molestias indicadas")}</div>`).join(""):"Aún no hay registros."}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+refresh();setMode("guided");
+</script>
+</body></html>
